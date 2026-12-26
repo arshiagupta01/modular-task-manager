@@ -1,5 +1,5 @@
 import {
-  getTasks,
+  fetchTasks,
   createTask,
   deleteTask as deleteTaskFromApi,
   clearTasks as clearTasksFromApi,
@@ -8,6 +8,7 @@ import { renderTasks } from "./render.js";
 
 const taskInput = document.querySelector("#task-input");
 const addButton = document.querySelector("#add-btn");
+const refreshButton = document.querySelector("#refresh-btn");
 const clearButton = document.querySelector("#clear-btn");
 const taskList = document.querySelector("#task-list");
 const taskCount = document.querySelector("#task-count");
@@ -21,15 +22,25 @@ function render() {
   renderTasks(taskList, tasks, deleteTask);
 }
 
-async function initialize() {
+async function fetchAndReplaceTasks() {
+  refreshButton.disabled = true;
+  statusMessage.textContent = "Loading tasks...";
+
   try {
+    const fetchedTasks = await fetchTasks();
+    tasks = fetchedTasks;
     statusMessage.textContent = "";
-    tasks = await getTasks();
     render();
   } catch (error) {
-    console.error("Failed to load tasks:", error);
+    console.error("Failed to fetch tasks:", error);
     statusMessage.textContent = "Could not load tasks. Please try again.";
+  } finally {
+    refreshButton.disabled = false;
   }
+}
+
+async function initialize() {
+  await fetchAndReplaceTasks();
 }
 
 async function addTask() {
@@ -83,6 +94,7 @@ async function clearAll() {
 }
 
 addButton.addEventListener("click", addTask);
+refreshButton.addEventListener("click", fetchAndReplaceTasks);
 clearButton.addEventListener("click", clearAll);
 
 taskInput.addEventListener("keydown", (event) => {

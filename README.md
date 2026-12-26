@@ -25,6 +25,21 @@ A clean, modular Task Manager built with vanilla HTML, CSS, and ES6 JavaScript. 
 - Delete operations remove a task by index and call `render()` again.
 - Clear All resets `tasks` to an empty array and immediately re-renders the UI.
 
+## Asynchronous Fetch Lifecycle
+
+- Initial page load calls `fetchTasks()` before the first render.
+- The Refresh button calls `fetchTasks()` again.
+- Replace mode sets `tasks = fetchedTasks`, removing tasks that are no longer in the fetched snapshot.
+- To append fetched tasks instead, merge by unique ID:
+
+```javascript
+const existingIds = new Set(tasks.map((task) => task.id));
+tasks = tasks.concat(
+  fetchedTasks.filter((task) => !existingIds.has(task.id))
+);
+render();
+```
+
 ## Run Locally
 
 The app uses ES6 modules, so serve the folder over a local HTTP server:

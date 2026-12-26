@@ -77,20 +77,34 @@ h1 {
   margin: 4px 0 12px;
 }
 
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
 #task-count {
   font-size: 0.9rem;
   font-weight: 600;
 }
 
+#refresh-btn,
 #clear-btn {
   padding: 6px 10px;
-  background: #6b7280;
   color: #ffffff;
   border: none;
   border-radius: 6px;
   cursor: pointer;
 }
 
+#refresh-btn {
+  background: #2563eb;
+}
+
+#clear-btn {
+  background: #6b7280;
+}
+
+#refresh-btn:disabled,
 #clear-btn:disabled {
   background: #9ca3af;
   cursor: not-allowed;

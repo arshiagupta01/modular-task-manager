@@ -18,6 +18,13 @@ A clean, modular Task Manager built with vanilla HTML, CSS, and ES6 JavaScript. 
 - **Efficient Rendering:** `DocumentFragment` and `replaceChildren` minimize DOM updates.
 - **Keyboard Support:** Press Enter in the task field to add a task.
 
+## State-Driven UI
+
+- `tasks` is the single source of truth in `app.js`.
+- `render()` updates `#task-count`, enables or disables `#clear-btn`, and rebuilds the task list.
+- Delete operations remove a task by index and call `render()` again.
+- Clear All resets `tasks` to an empty array and immediately re-renders the UI.
+
 ## Run Locally
 
 The app uses ES6 modules, so serve the folder over a local HTTP server:

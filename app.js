@@ -1,14 +1,23 @@
-import { getTasks, createTask, deleteTask as deleteTaskFromApi } from "./api.js";
+import {
+  getTasks,
+  createTask,
+  deleteTask as deleteTaskFromApi,
+  clearTasks as clearTasksFromApi,
+} from "./api.js";
 import { renderTasks } from "./render.js";
 
 const taskInput = document.querySelector("#task-input");
 const addButton = document.querySelector("#add-btn");
+const clearButton = document.querySelector("#clear-btn");
 const taskList = document.querySelector("#task-list");
+const taskCount = document.querySelector("#task-count");
 const statusMessage = document.querySelector("#status-message");
 
 let tasks = [];
 
 function render() {
+  taskCount.textContent = `Total Tasks: ${tasks.length}`;
+  clearButton.disabled = tasks.length === 0;
   renderTasks(taskList, tasks, deleteTask);
 }
 
@@ -59,7 +68,22 @@ async function deleteTask(index) {
   }
 }
 
+async function clearAll() {
+  clearButton.disabled = true;
+  statusMessage.textContent = "";
+
+  try {
+    await clearTasksFromApi();
+    tasks = [];
+    render();
+  } catch (error) {
+    console.error("Failed to clear tasks:", error);
+    statusMessage.textContent = "Could not clear tasks. Please try again.";
+  }
+}
+
 addButton.addEventListener("click", addTask);
+clearButton.addEventListener("click", clearAll);
 
 taskInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") addTask();

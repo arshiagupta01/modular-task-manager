@@ -24,3 +24,8 @@ export async function deleteTask(taskId) {
   tasks = tasks.filter((task) => task.id !== taskId);
   return true;
 }
+
+export async function clearTasks() {
+  tasks = [];
+  return true;
+}

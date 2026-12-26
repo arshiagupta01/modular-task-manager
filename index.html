@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modular Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>Task Manager</h1>
+    <div class="input-group">
+      <input type="text" id="task-input" placeholder="Enter a new task..." aria-label="Task name" />
+      <button id="add-btn" type="button">Add</button>
+    </div>
+    <p id="status-message" class="status" role="status"></p>
+    <ul id="task-list"></ul>
+  </main>
+  <script type="module" src="ui.js"></script>
+</body>
+</html>

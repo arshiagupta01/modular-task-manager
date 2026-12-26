@@ -1,0 +1,19 @@
+export function renderTasks(taskList, tasks) {
+  const fragment = document.createDocumentFragment();
+
+  tasks.forEach((task, index) => {
+    const listItem = document.createElement("li");
+    const title = document.createElement("span");
+    const deleteButton = document.createElement("button");
+
+    title.textContent = task.title;
+    deleteButton.textContent = "Delete";
+    deleteButton.type = "button";
+    deleteButton.dataset.index = String(index);
+
+    listItem.append(title, deleteButton);
+    fragment.appendChild(listItem);
+  });
+
+  taskList.replaceChildren(fragment);
+}

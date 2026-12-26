@@ -1,20 +1,21 @@
 # Modular Task Manager
 
-A clean, modular Task Manager built with vanilla HTML, CSS, and ES6 JavaScript. It separates API communication from DOM manipulation and uses efficient rendering patterns.
+A clean, modular Task Manager built with vanilla HTML, CSS, and ES6 JavaScript. It separates application state, DOM rendering, and data operations.
 
 ## Project Structure
 
-- `index.html` — Markup for the input, status message, and task list.
+- `index.html` — Markup and the ES module entry point.
 - `style.css` — Responsive presentation and loading states.
-- `api.js` — Handles HTTP requests with `fetch`, `async/await`, and response checks.
-- `ui.js` — Manages application state, DOM rendering, event handling, and recovery feedback.
+- `api.js` — Handles task data operations.
+- `render.js` — Creates and updates DOM elements for the task list.
+- `app.js` — Manages application state, imports modules, and coordinates user events.
 
 ## Key Engineering Patterns
 
-- **Separation of Concerns:** API communication is isolated in `api.js`.
-- **Error Handling:** Asynchronous operations use `try/catch` and verify `response.ok`.
-- **Efficient Rendering:** `DocumentFragment` and `replaceChildren` minimize DOM updates.
+- **Modern DOM Architecture:** `app.js` coordinates state and events; `render.js` is responsible only for DOM rendering.
+- **ES Modules:** The browser loads `app.js` with `type="module"` and imports `render.js` and `api.js`.
 - **Event Delegation:** A single click listener handles dynamically rendered delete buttons.
+- **Efficient Rendering:** `DocumentFragment` and `replaceChildren` minimize DOM updates.
 - **Keyboard Support:** Press Enter in the task field to add a task.
 
 ## Run Locally

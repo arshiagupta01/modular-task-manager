@@ -19,7 +19,7 @@ let tasks = [];
 function render() {
   taskCount.textContent = `Total Tasks: ${tasks.length}`;
   clearButton.disabled = tasks.length === 0;
-  renderTasks(taskList, tasks, deleteTask);
+  renderTasks(taskList, tasks);
 }
 
 async function fetchAndReplaceTasks() {
@@ -99,6 +99,15 @@ clearButton.addEventListener("click", clearAll);
 
 taskInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") addTask();
+});
+
+taskList.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) return;
+
+  const deleteButton = event.target.closest("button[data-index]");
+  if (!deleteButton || !taskList.contains(deleteButton)) return;
+
+  deleteTask(Number(deleteButton.dataset.index));
 });
 
 document.addEventListener("DOMContentLoaded", initialize);

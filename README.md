@@ -40,6 +40,13 @@ tasks = tasks.concat(
 render();
 ```
 
+## Event Delegation
+
+- Delete buttons store their state position with `data-index`.
+- `app.js` registers one click listener on `#task-list`.
+- The listener reads `button.dataset.index`, converts it to a number, and calls `deleteTask(index)`.
+- This avoids adding a new click listener to every rendered button and keeps re-renders scalable.
+
 ## Run Locally
 
 The app uses ES6 modules, so serve the folder over a local HTTP server:
